@@ -31,7 +31,7 @@ router.put('/:id', adminAuth, courseController.updateCourse);
 // DELETE /api/courses/:id - Eliminar curso (requiere admin)
 router.delete('/:id', adminAuth, courseController.deleteCourse);
 
-// POST /api/courses/:id/review - Agregar review (requiere auth)
-router.post('/:id/review', authenticate, courseController.addReview);
+// POST /api/courses/:id/review
+router.post('/:id/review', courseController.addReview);
 
 module.exports = router;

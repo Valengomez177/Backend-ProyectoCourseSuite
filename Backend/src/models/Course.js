@@ -4,9 +4,16 @@ const reviewSchema = new mongoose.Schema({
     userId: {
         type: mongoose.Schema.Types.ObjectId,
         ref: 'User',
-        required: true
+        required: false 
     },
-    username: String,
+    username: String, 
+
+    avatarSeed: { 
+        type: String, 
+        default: 'default-avatar' 
+    },
+
+
     rating: {
         type: Number,
         min: 1,
@@ -75,7 +82,6 @@ const courseSchema = new mongoose.Schema({
     }
 });
 
-// Método para calcular el puntaje promedio
 courseSchema.methods.calcularPuntaje = function () {
     if (this.reviews.length === 0) {
         this.puntaje = 0;
@@ -88,10 +94,13 @@ courseSchema.methods.calcularPuntaje = function () {
     this.totalReviews = this.reviews.length;
 };
 
-// Índices para búsquedas más rápidas
-courseSchema.index({ nombre: 'text', descripcion: 'text' });
-courseSchema.index({ organismo: 1 });
-courseSchema.index({ categoria: 1 });
+courseSchema.index({ 
+    nombre: 'text', 
+    descripcion: 'text', 
+    organismo: 'text', 
+    categoria: 'text' 
+});
+
 courseSchema.index({ puntaje: -1 });
 
 module.exports = mongoose.model('Course', courseSchema);
